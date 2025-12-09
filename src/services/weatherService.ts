@@ -165,6 +165,40 @@ export const getCitySuggestions = async (query: string): Promise<CitySuggestion[
     }
 }
 
+export const getForecastByCoords = async (latitude: number, longitude: number): Promise<any> => {
+    try {
+        const response = await api.get('/forecast', {
+            params: {
+                lat: latitude,
+                lon: longitude
+            }
+        })
+
+        return {
+            success: true,
+            data: response.data
+        }
+    } catch (err) {
+        if (axios.isAxiosError(err)) {
+            if (err.response) {
+                return {
+                    success: false,
+                    error: getErrorMessage(err.response.status)
+                }
+            } else if (err.request) {
+                return {
+                    success: false,
+                    error: 'Sem conexão com o servidor, tente novamente'
+                }
+            }
+        }
+        return {
+            success: false,
+            error: 'Erro ao buscar previsão'
+        }
+    }
+}
+
 export const getWeatherIcon = (iconCode: string): string => {
     return `https://openweathermap.org/img/wn/${iconCode}@2x.png`
 }

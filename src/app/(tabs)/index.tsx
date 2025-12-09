@@ -1,11 +1,9 @@
-import CitySearchModal from "@/components/CitySearchModal";
+import Header from "@/components/Header";
 import WeatherCard from "@/components/WeatherCard";
 import { useLocation } from "@/hooks/useLocation";
 import { getCurrentWeatherByCoords } from "@/services/weatherService";
 import { homeStyles } from "@/styles/home.styles";
 import { WeatherData } from "@/types/weather";
-import Ionicons from '@expo/vector-icons/Ionicons';
-import SimpleLineIcons from '@expo/vector-icons/SimpleLineIcons';
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Alert, RefreshControl, ScrollView, StatusBar, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -14,7 +12,6 @@ export default function App() {
     // State
     const [weatherData, setWeatherData] = useState<WeatherData | null>(null);
     const [loadingWeather, setLoadingWeather] = useState(false);
-    const [searchModalVisible, setSearchModalVisible] = useState(false);
     const [refreshing, setRefreshing] = useState(false);
 
     // Hooks
@@ -74,19 +71,7 @@ export default function App() {
                     <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={["#4A90E2"]} />
                 }
             >
-                <View style={homeStyles.header}>
-                    <Text style={homeStyles.title}>⛅ Clima App</Text>
-
-                    <View style={homeStyles.headerActions}>
-                        <TouchableOpacity onPress={() => setSearchModalVisible(true)}>
-                            <Ionicons name="search-outline" size={24} color="black" />
-                        </TouchableOpacity>
-
-                        <TouchableOpacity>
-                            <SimpleLineIcons name="menu" size={24} color="black" />
-                        </TouchableOpacity>
-                    </View>
-                </View>
+                <Header onSelectCity={handleSelectCity} />
 
                 {/* Main Content Area */}
                 <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
@@ -113,12 +98,6 @@ export default function App() {
                         </View>
                     )}
                 </View>
-
-                <CitySearchModal
-                    isVisible={searchModalVisible}
-                    onClose={() => setSearchModalVisible(false)}
-                    onSelectCity={handleSelectCity}
-                />
 
             </ScrollView>
         </SafeAreaView>
