@@ -138,6 +138,33 @@ export const getCurrentWeatherByCoords = async (latitude: number, longitude: num
         }
     }
 }
+export interface CitySuggestion {
+    name: string;
+    lat: number;
+    lon: number;
+    country: string;
+    state?: string;
+}
+
+export const getCitySuggestions = async (query: string): Promise<CitySuggestion[]> => {
+    if (!query || query.length < 3) return [];
+
+    try {
+        const response = await api.get<CitySuggestion[]>('http://api.openweathermap.org/geo/1.0/direct', {
+            baseURL: undefined, // Override base URL just for this call to use absolute URL
+            params: {
+                q: query,
+                limit: 5,
+                appid: API_KEY
+            }
+        });
+        return response.data;
+    } catch (error) {
+        console.error("Error fetching city suggestions", error);
+        return [];
+    }
+}
+
 export const getWeatherIcon = (iconCode: string): string => {
     return `https://openweathermap.org/img/wn/${iconCode}@2x.png`
 }

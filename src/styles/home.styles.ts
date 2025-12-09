@@ -15,6 +15,13 @@ export const homeStyles = StyleSheet.create({
         paddingTop: spacing.xl,
         paddingBottom: spacing.md,
         paddingHorizontal: spacing.md,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+    },
+    headerActions: {
+        flexDirection: 'row',
+        gap: spacing.lg,
     },
     title: {
         ...typography.title,
