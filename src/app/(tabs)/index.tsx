@@ -9,22 +9,17 @@ import { ActivityIndicator, Alert, RefreshControl, ScrollView, StatusBar, Text, 
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function App() {
-    // State
     const [weatherData, setWeatherData] = useState<WeatherData | null>(null);
     const [loadingWeather, setLoadingWeather] = useState(false);
     const [refreshing, setRefreshing] = useState(false);
 
-    // Hooks
     const { getCurrentLocation, loading: loadingLocation } = useLocation();
 
-    // Effects
     useEffect(() => {
         handleLocation();
     }, []);
 
-    // Handlers
     const handleLocation = async () => {
-        // Only clear data if NOT refreshing to avoid flash
         if (!refreshing) setWeatherData(null);
 
         const locationResult = await getCurrentLocation();
@@ -66,15 +61,13 @@ export default function App() {
 
             <ScrollView
                 style={homeStyles.container}
-                contentContainerStyle={{ flexGrow: 1 }}
                 refreshControl={
                     <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={["#4A90E2"]} />
                 }
             >
                 <Header onSelectCity={handleSelectCity} />
 
-                {/* Main Content Area */}
-                <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+                <View style={homeStyles.container}>
                     {isLoading ? (
                         <View style={{ alignItems: 'center' }}>
                             <ActivityIndicator size="large" color="#4A90E2" />
@@ -84,11 +77,9 @@ export default function App() {
                         </View>
                     ) : weatherData ? (
                         <View style={{ width: '100%' }}>
-                            {/* Reusing the styling/layout logic from WeatherCard, allowing it to stretch */}
                             <WeatherCard weather={weatherData} />
                         </View>
                     ) : refreshing ? (
-                        // If refreshing and no data, show nothing to avoid UI glitch (RefreshControl is already visible)
                         <View />
                     ) : (
                         <View style={homeStyles.emptyContainer}>

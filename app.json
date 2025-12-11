@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "dev-tempo",
-    "slug": "dev-tempo",
+    "name": "clima-app",
+    "slug": "clima-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "devtempo",
+    "scheme": "climaapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {

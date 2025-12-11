@@ -6,7 +6,7 @@ export const homeStyles = StyleSheet.create({
     safeArea: {
         flex: 1,
         backgroundColor: colors.background,
-        padding: spacing.md,
+        padding: spacing.sm,
     },
     container: {
         flex: 1,

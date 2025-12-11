@@ -3,13 +3,13 @@ import { colors, spacing, typography } from "./colors";
 
 export const headerStyles = StyleSheet.create({
     header: {
-        paddingTop: spacing.xl,
+        paddingTop: spacing.xs,
         paddingBottom: spacing.md,
         paddingHorizontal: spacing.md,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        backgroundColor: colors.background, // Ensure background matches
+        backgroundColor: colors.background,
     },
     headerActions: {
         flexDirection: 'row',

@@ -28,7 +28,7 @@ export default function CitySearchModal({ isVisible, onClose, onSelectCity }: Ci
             setLoading(false);
         };
 
-        const timeoutId = setTimeout(fetchSuggestions, 500); // Debounce
+        const timeoutId = setTimeout(fetchSuggestions, 500);
         return () => clearTimeout(timeoutId);
     }, [query]);
 

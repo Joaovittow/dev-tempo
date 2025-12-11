@@ -1,4 +1,6 @@
 import { StyleSheet } from "react-native";
+import { colors, spacing, typography } from "./colors";
+
 
 export const citySearchModalStyles = StyleSheet.create({
     modalContainer: {
@@ -7,57 +9,55 @@ export const citySearchModalStyles = StyleSheet.create({
         justifyContent: 'flex-end',
     },
     content: {
-        backgroundColor: '#fff',
+        backgroundColor: colors.background,
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20,
-        height: '80%',
-        padding: 20,
+        height: '85%',
+        padding: spacing.md,
     },
     header: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        marginBottom: 20,
+        marginBottom: spacing.md,
     },
     title: {
-        fontSize: 18,
-        fontWeight: 'bold',
-        color: '#333',
+        ...typography.subtitle,
+        color: colors.text,
     },
     closeButton: {
-        padding: 5,
+        padding: spacing.xs,
     },
     input: {
-        backgroundColor: '#f0f0f0',
+        backgroundColor: colors.cardBackground,
         borderRadius: 10,
-        padding: 15,
-        fontSize: 16,
-        marginBottom: 20,
+        padding: spacing.md,
+        ...typography.body,
+        marginBottom: spacing.md,
     },
     list: {
         flex: 1,
     },
     item: {
-        paddingVertical: 15,
+        paddingVertical: spacing.md,
         borderBottomWidth: 1,
-        borderBottomColor: '#eee',
+        borderBottomColor: colors.border,
     },
     itemText: {
-        fontSize: 16,
-        color: '#333',
+        ...typography.body,
+        color: colors.text,
     },
     itemSubtext: {
-        fontSize: 14,
-        color: '#666',
-        marginTop: 2,
+        ...typography.caption,
+        marginTop: spacing.xs,
     },
     loading: {
-        marginTop: 20,
+        marginTop: spacing.md,
     },
     emptyText: {
         textAlign: 'center',
-        color: '#999',
-        marginTop: 20,
-        fontSize: 16,
+        color: colors.textLight,
+        marginTop: spacing.md,
+        ...typography.body,
     }
 });

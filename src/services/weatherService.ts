@@ -151,7 +151,7 @@ export const getCitySuggestions = async (query: string): Promise<CitySuggestion[
 
     try {
         const response = await api.get<CitySuggestion[]>('http://api.openweathermap.org/geo/1.0/direct', {
-            baseURL: undefined, // Override base URL just for this call to use absolute URL
+            baseURL: undefined,
             params: {
                 q: query,
                 limit: 5,

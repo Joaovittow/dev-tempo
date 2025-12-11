@@ -1,9 +1,6 @@
 import { StyleSheet } from "react-native";
 import { colors, spacing, typography } from "./colors";
 
-
-
-
 export const weatherCardStyles = StyleSheet.create({
     card: {
         backgroundColor: colors.cardBackground,
