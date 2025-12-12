@@ -51,3 +51,32 @@ export interface WeatherError {
   cod: string | number;
   message: string;
 }
+
+export interface ForecastItem {
+    dt: number;
+    main: Main;
+    weather: Weather[];
+    wind: Wind;
+    dt_txt: string;
+    pop: number; // Probability of precipitation
+}
+
+export interface ForecastResponse {
+    cod: string;
+    message: number;
+    cnt: number;
+    list: ForecastItem[];
+    city: {
+        id: number;
+        name: string;
+        coord: {
+            lat: number;
+            lon: number;
+        };
+        country: string;
+        population: number;
+        timezone: number;
+        sunrise: number;
+        sunset: number;
+    };
+}

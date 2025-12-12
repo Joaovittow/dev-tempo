@@ -1,14 +1,20 @@
+import ForecastChart from "@/components/ForecastChart";
 import Header from "@/components/Header";
+import SegmentedControl from "@/components/SegmentedControl";
 import { useLocation } from "@/hooks/useLocation";
 import { getForecastByCoords } from "@/services/weatherService";
 import { forecastStyles } from "@/styles/forecast.styles";
+import { ForecastItem } from "@/types/weather";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Alert, RefreshControl, ScrollView, Text } from "react-native";
+import { ActivityIndicator, Alert, RefreshControl, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Forecast() {
     const [refreshing, setRefreshing] = useState(false);
     const [loading, setLoading] = useState(false);
+    const [forecastData, setForecastData] = useState<ForecastItem[]>([]);
+    const [mode, setMode] = useState<'hourly' | 'daily'>('daily');
+
     const { getCurrentLocation } = useLocation();
 
     const handleSelectCity = (lat: number, lon: number, name: string) => {
@@ -22,6 +28,8 @@ export default function Forecast() {
 
         if (!result.success) {
             Alert.alert("Erro", result.error);
+        } else {
+            setForecastData(result.data.list);
         }
     };
 
@@ -36,23 +44,34 @@ export default function Forecast() {
         setRefreshing(false);
     };
 
+    // Initial load
     useEffect(() => {
         onRefresh();
     }, []);
 
     return (
         <SafeAreaView style={forecastStyles.safeArea}>
+            <Header showSearch={true} onSelectCity={handleSelectCity} />
             <ScrollView
-                style={forecastStyles.container}
+                contentContainerStyle={forecastStyles.container}
                 refreshControl={
                     <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={["#4A90E2"]} />
                 }
             >
-                <Header showSearch={true} onSelectCity={handleSelectCity} />
+                <SegmentedControl
+                    values={['Diário', 'De hora em hora']}
+                    selectedIndex={mode === 'daily' ? 0 : 1}
+                    onChange={(index) => setMode(index === 0 ? 'daily' : 'hourly')}
+                />
+
                 {loading && !refreshing ? (
-                    <ActivityIndicator size="large" color="#4A90E2" />
+                    <ActivityIndicator size="large" color="#4A90E2" style={{ marginTop: 50 }} />
+                ) : forecastData.length > 0 ? (
+                    <ForecastChart data={forecastData} mode={mode} />
                 ) : (
-                    <Text style={forecastStyles.text}>Gráfico de Previsão</Text>
+                    <View style={forecastStyles.placeholderContainer}>
+                        {!loading && <Text style={forecastStyles.text}>Nenhum dado disponível</Text>}
+                    </View>
                 )}
             </ScrollView>
         </SafeAreaView>

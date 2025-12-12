@@ -1,5 +1,5 @@
 
-import { WeatherData, WeatherError } from "@/types/weather";
+import { ForecastResponse, WeatherData, WeatherError } from "@/types/weather";
 import axios from 'axios';
 
 
@@ -165,9 +165,12 @@ export const getCitySuggestions = async (query: string): Promise<CitySuggestion[
     }
 }
 
-export const getForecastByCoords = async (latitude: number, longitude: number): Promise<any> => {
+export type ForecastResult =
+    { success: true; data: ForecastResponse } | { success: false; error: string }
+
+export const getForecastByCoords = async (latitude: number, longitude: number): Promise<ForecastResult> => {
     try {
-        const response = await api.get('/forecast', {
+        const response = await api.get<ForecastResponse>('/forecast', {
             params: {
                 lat: latitude,
                 lon: longitude

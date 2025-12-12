@@ -10,9 +10,15 @@ export const forecastStyles = StyleSheet.create({
     },
     container: {
         flex: 1,
+        alignItems: 'center',
     },
     text: {
         ...typography.body,
         color: colors.text,
-    }
+    },
+    placeholderContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
 });
