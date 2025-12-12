@@ -5,7 +5,7 @@ import { ForecastItem } from "@/types/weather";
 import * as shape from "d3-shape";
 import React, { useMemo, useState } from "react";
 import { Dimensions, Image, ScrollView, Text, View } from "react-native";
-import { Circle } from "react-native-svg";
+import { Circle, G, Line, Svg } from "react-native-svg";
 import { LineChart } from "react-native-svg-charts";
 
 interface ForecastChartProps {
@@ -26,6 +26,7 @@ interface ChartPoint {
 interface ChartCallbackProps {
     x: (index: number) => number;
     y: (value: number) => number;
+    data?: number[]; // Injected by LineChart
 }
 
 const { width } = Dimensions.get("window");
@@ -136,6 +137,27 @@ export default function ForecastChart({ data, mode }: ForecastChartProps) {
         }
     }, [contentWidth, processedData]);
 
+    const ChartPoints = ({ x, y, data }: Partial<ChartCallbackProps>) => {
+        if (!x || !y || !data) return null;
+        return (
+            <G>
+                {data.map((value, index) => (
+                    <Circle
+                        key={index}
+                        cx={x(index)}
+                        cy={y(value)}
+                        r={3}
+                        fill={colors.primary}
+                        stroke={colors.cardBackground}
+                        strokeWidth={2}
+                    />
+                ))}
+            </G>
+        );
+    };
+
+    const chartColor = "#FFC107"; // More yellow than default warning
+
     return (
         <View style={ForecastChartStyles.container}>
             <View
@@ -155,14 +177,44 @@ export default function ForecastChart({ data, mode }: ForecastChartProps) {
                     >
                         {processedData.length > 0 && (
                             <>
+                                {/* 0. Background Grid: Vertical Dashed Lines (Behind everything) */}
+                                {xPositions.length > 0 && (
+                                    <View
+                                        style={{
+                                            position: "absolute",
+                                            top: 0,
+                                            left: 0,
+                                            width: contentWidth,
+                                            height: chartHeight,
+                                            zIndex: 0,
+                                        }}
+                                        pointerEvents="none"
+                                    >
+                                        <Svg height={chartHeight} width={contentWidth}>
+                                            {xPositions.map((tx, i) => (
+                                                <Line
+                                                    key={`grid-${i}`}
+                                                    x1={tx}
+                                                    y1={insetTop}
+                                                    x2={tx}
+                                                    y2={chartHeight - insetBottom}
+                                                    stroke={colors.border}
+                                                    strokeWidth={1}
+                                                    strokeDasharray={[4, 4]}
+                                                />
+                                            ))}
+                                        </Svg>
+                                    </View>
+                                )}
+
                                 {/* 1. Visual Chart: Max Temp Line + Dots */}
                                 <LineChart
                                     style={[
                                         ForecastChartStyles.chartLayer,
-                                        { height: chartHeight, width: contentWidth }
+                                        { height: chartHeight, width: contentWidth, zIndex: 1 }
                                     ]}
                                     data={maxData}
-                                    svg={{ stroke: colors.warning, strokeWidth: 3 }}
+                                    svg={{ stroke: chartColor, strokeWidth: 2 }}
                                     yMin={yMin}
                                     yMax={yMax}
                                     contentInset={{
@@ -173,31 +225,19 @@ export default function ForecastChart({ data, mode }: ForecastChartProps) {
                                     }}
                                     curve={shape.curveCatmullRom}
                                 >
-                                    {({ x, y }: ChartCallbackProps) =>
-                                        maxData.map((v, i) => (
-                                            <Circle
-                                                key={`max-${i}`}
-                                                cx={x(i)}
-                                                cy={y(v)}
-                                                r={4}
-                                                fill={colors.primary}
-                                                stroke={colors.cardBackground}
-                                                strokeWidth={2}
-                                            />
-                                        ))
-                                    }
+                                    <ChartPoints />
                                 </LineChart>
 
                                 {/* 2. Visual Chart: Min Temp Line + Dots */}
                                 <LineChart
                                     style={[
                                         ForecastChartStyles.chartLayer,
-                                        { height: chartHeight, width: contentWidth }
+                                        { height: chartHeight, width: contentWidth, zIndex: 2 }
                                     ]}
                                     data={minData}
                                     svg={{
-                                        stroke: colors.warning,
-                                        strokeWidth: 3,
+                                        stroke: chartColor,
+                                        strokeWidth: 2,
                                         opacity: 0.7,
                                     }}
                                     yMin={yMin}
@@ -210,19 +250,7 @@ export default function ForecastChart({ data, mode }: ForecastChartProps) {
                                     }}
                                     curve={shape.curveCatmullRom}
                                 >
-                                    {({ x, y }: ChartCallbackProps) =>
-                                        minData.map((v, i) => (
-                                            <Circle
-                                                key={`min-${i}`}
-                                                cx={x(i)}
-                                                cy={y(v)}
-                                                r={4}
-                                                fill={colors.primary}
-                                                stroke={colors.cardBackground}
-                                                strokeWidth={2}
-                                            />
-                                        ))
-                                    }
+                                    <ChartPoints />
                                 </LineChart>
 
                                 {/* 3. Overlay: Labels, Icons, Text */}

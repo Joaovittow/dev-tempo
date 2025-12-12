@@ -11,6 +11,7 @@ export const ForecastChartStyles = StyleSheet.create({
     canvas: {
         height: 300,
         width: "100%",
+        backgroundColor: colors.cardBackground,
     },
 
     chartLayer: {
@@ -53,8 +54,8 @@ export const ForecastChartStyles = StyleSheet.create({
     },
 
     iconImage: {
-        width: 28,
-        height: 28,
+        width: 36,
+        height: 36,
         resizeMode: "contain",
         marginTop: spacing.xs,
         marginBottom: spacing.xs,

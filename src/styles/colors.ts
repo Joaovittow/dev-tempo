@@ -5,7 +5,7 @@ export const colors = {
 
   // Background
   background: '#F5F5F5',
-  cardBackground: '#FFFFFF',
+  cardBackground: '#F2F2F2',
 
   // Texto
   text: '#333333',
