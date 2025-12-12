@@ -94,8 +94,8 @@ export const ForecastChartStyles = StyleSheet.create({
 
     minTempText: {
         ...typography.caption,
-        fontWeight: "500",
-        color: colors.textLight,
+        fontWeight: "700",
+        color: colors.text,
         textAlign: "center",
         position: 'absolute',
     },
